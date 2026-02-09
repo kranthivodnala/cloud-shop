@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-ui
+  template:
+    metadata:
+      labels:
+        app: python-ui
+    spec:
+      containers:
+      - name: python-ui
+        image: python-ui:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8501
